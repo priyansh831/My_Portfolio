@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Portfolio</title>
+    
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    
+    <div id="tsparticles"></div>
+    
+    <nav class="navbar">
+        <h2 class="name">Priyansh garg</h2>
+        <ul>
+            <li class="items"><a href="#home">Home</a></li>
+            <li class="items"><a href="#services">Services</a></li>
+            <li class="items"><a href="#skills">Skills</a></li>
+            <li class="items"><a href="#projects">Projects</a></li>
+            <li class="items"><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+    
+    <div id="home" class="divi top-spacer"> 
+        <div class="div1">
+            <img class="image" src="image/myphoto.jpeg" alt="Priyansh's Photo">
+        </div>
+        <div class="div2" >
+            <h1 class="text1">Hey, I'm <strong class =" stron">Priyansh Garg</strong> </h1>
+            <div class="hero-text">
+                <h2 class="text2">Aspiring <strong class =" typing-text"></strong></h2>
+            </div>
+            <p class="text3" >I'm a Computer Science student passionate about<br>building modern and
+                user-friendly web applications.<br>Skilled in <strong>Java , JavaScript , HTML, CSS, MySQL and<br>
+                DSA</strong>.I enjoy solving problems and creating projects that make an impact.</p>
+
+            <div class="social-links">
+                <a href="https://www.linkedin.com/in/priyansh-garg-56aba5294/" target="_blank">
+                    <i class="fab fa-linkedin-in"></i>
+                </a>
+
+                <a href="https://github.com/priyansh831" target="_blank">
+                    <i class="fab fa-github"></i>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <div id="services" class="services">
+        <h1 class="heading">SERVICES OFFERED</h1>
+        <div class="block">
+            <div class="block1">
+                <i class="fa-solid fa-code"></i> <h3>Web Development</h3>
+                <p>Building responsive and highly performant user interfaces...</p>
+            </div>
+
+            <div class="block2">
+                <i class="fa-solid fa-database"></i> 
+                <h3>Backend & Databases</h3>
+                <p>Experience with Java, Spring Boot, and MySQL...</p>
+            </div>
+
+            <div class="block3">
+                <i class="fa-solid fa-puzzle-piece"></i> 
+                <h3>DSA & Problem Solving</h3>
+                <p>A strong foundation in Data Structures and Algorithms...</p>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="skills" class="technical">
+        <h1 class="tech_heading"> TECHNICAL SKILLS:</h1>
+        <div class="btn">
+            <div class="phase1">
+                <button class="btns">HTML & CSS</button>
+                <button class="btns">JavaScript</button>
+                <button class="btns">JAVA</button>
+                <button class="btns">Data Structure</button>
+            </div><br>
+            <div class="phase2">
+                <button class="btns">MySQL</button>
+                <button class="btns">Git/Github</button>
+                <button class="btns">Problem SOlving</button>
+            </div>
+
+        </div>
+    </div>
+    
+    <div id="projects" class="projects">
+        <h1 class="h">MY PROJECTS:</h1>
+        <div class="blocks">
+            <div class="d-1">
+                <div class="dd-1">
+                    <h1 class="hp">Project-1</h1>
+                </div>
+                <p><strong>Project Completed: Bank Management System 💻</strong><br>
+                    📌 Key Features:
+                    User Signup and Login
+                    Deposit and Withdrawal Functions
+                    Transaction History
+                    Account Type Selection
+                    Backend Integration with MySQL
+                </p>
+                <button class="view-btn"> VIEW PROJECT</button>
+            </div>
+
+            <div class="d-2">
+                <div class="dd-2">
+                    <h1 class="hp">Project-2</h1>
+                </div>
+                <p><strong>My Flappy Bird Game Clone in Java!💻</strong><br>
+                    🛠️ What I used:
+                    Java + Swing for GUI
+                    Game loop using Timer
+                    Bird physics with gravity & jump
+                    Dynamic pipe generation with collision detection
+                    Keyboard input handling (spacebar jump)
+                    Built completely in VS Code
+                </p>
+                <button class="view-btn2"> VIEW PROJECT</button>
+            </div>
+            <div class="d-3">
+                <div class="dd-2">
+                    <h1 class="hp">Project-3</h1>
+                </div>
+                <button class="view-btn3"> VIEW PROJECT</button>
+            </div>
+        </div>
+    </div>
+
+
+    <div id="contact" class="contact-section">
+        <h1 class="contact-heading">Get In Touch</h1>
+        <p class="contact-para">I'm currently looking for new opportunities. Feel free to Connect !!</p>
+
+        <div class="form-card">
+            <form action="#" method="POST">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" required placeholder="Your Name">
+                </div>
+
+                <div class="form-group">
+                    <label for="email">Email address</label>
+                    <input type="email" id="email" name="email" required placeholder="name@example.com">
+                </div>
+
+                <div class="form-group">
+                    <label for="message">Message</label>
+                    <textarea id="message" name="message" rows="5" required placeholder="Your message here..."></textarea>
+                </div>
+
+                <button type="submit" class="submit-button">SEND MESSAGE</button>
+            </form>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/tsparticles@3.0.3/tsparticles.bundle.min.js"></script>
+    <script src="script.js"></script>
+</body>
+</html>

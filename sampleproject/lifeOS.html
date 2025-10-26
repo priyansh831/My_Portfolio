@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Life OS – Personal Dashboard</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      color: #fff;
+      margin: 0;
+      padding: 0;
+      transition: 0.3s;
+    }
+    body.dark {
+      background: #1e1e1e;
+      color: #ddd;
+    }
+    header {
+      text-align: center;
+      padding: 20px;
+      background: rgba(0, 0, 0, 0.2);
+      font-size: 24px;
+      font-weight: bold;
+    }
+    .dashboard {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+      gap: 20px;
+      padding: 20px;
+    }
+    .card {
+      background: #fff;
+      color: #333;
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+      transition: 0.3s;
+    }
+    body.dark .card {
+      background: #2a2a2a;
+      color: #ddd;
+    }
+    .card h2 {
+      margin-bottom: 10px;
+      font-size: 20px;
+      color: #764ba2;
+    }
+    input, textarea, select {
+      width: 100%;
+      padding: 8px;
+      margin: 5px 0;
+      border-radius: 8px;
+      border: 2px solid #764ba2;
+      outline: none;
+    }
+    button {
+      padding: 8px 12px;
+      margin: 5px 0;
+      border: none;
+      border-radius: 6px;
+      background: #764ba2;
+      color: white;
+      cursor: pointer;
+      font-weight: bold;
+      transition: 0.3s;
+    }
+    button:hover {
+      background: #43cea2;
+    }
+    ul { list-style: none; padding: 0; }
+    li {
+      background: #f4f4f4;
+      margin: 5px 0;
+      padding: 8px;
+      border-radius: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    li span { flex: 1; }
+    .timer {
+      font-size: 24px;
+      font-weight: bold;
+      margin: 10px 0;
+      color: #185a9d;
+    }
+    .note, .expense, .mood-log {
+      background: #f4f4f4;
+      padding: 10px;
+      border-radius: 6px;
+      margin: 5px 0;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    Life OS – Personal Productivity Dashboard
+    <button onclick="toggleTheme()">🌙 Toggle Theme</button>
+  </header>
+  <div class="dashboard">
+
+    <!-- To-Do List -->
+    <div class="card">
+      <h2>✅ To-Do List</h2>
+      <input type="text" id="taskInput" placeholder="Add new task">
+      <button onclick="addTask()">Add</button>
+      <ul id="taskList"></ul>
+    </div>
+
+    <!-- Pomodoro Timer -->
+    <div class="card">
+      <h2>⏳ Pomodoro Timer</h2>
+      <div id="timer" class="timer">25:00</div>
+      <button onclick="startTimer()">Start</button>
+      <button onclick="resetTimer()">Reset</button>
+    </div>
+
+    <!-- Notes App -->
+    <div class="card">
+      <h2>📝 Notes</h2>
+      <textarea id="noteInput" placeholder="Write your note..."></textarea>
+      <button onclick="saveNote()">Save Note</button>
+      <div id="notesList"></div>
+    </div>
+
+    <!-- Expense Tracker -->
+    <div class="card">
+      <h2>💰 Expense Tracker</h2>
+      <input type="text" id="expenseName" placeholder="Expense name">
+      <input type="number" id="expenseAmount" placeholder="Amount">
+      <select id="expenseCategory">
+        <option>Food</option>
+        <option>Travel</option>
+        <option>Shopping</option>
+        <option>Other</option>
+      </select>
+      <button onclick="addExpense()">Add Expense</button>
+      <div id="expenseList"></div>
+      <p id="expenseTotal"></p>
+    </div>
+
+    <!-- Mood Tracker -->
+    <div class="card">
+      <h2>😊 Mood Tracker</h2>
+      <select id="moodInput">
+        <option>Happy</option>
+        <option>Neutral</option>
+        <option>Sad</option>
+      </select>
+      <button onclick="logMood()">Log Mood</button>
+      <div id="moodList"></div>
+    </div>
+
+    <!-- Quote Widget -->
+    <div class="card">
+      <h2>💡 Daily Quote</h2>
+      <p id="quote"></p>
+    </div>
+  </div>
+
+  <script>
+    // ---------- Theme Toggle ----------
+    function toggleTheme() {
+      document.body.classList.toggle("dark");
+      localStorage.setItem("theme", document.body.classList.contains("dark") ? "dark" : "light");
+    }
+    if (localStorage.getItem("theme") === "dark") document.body.classList.add("dark");
+
+    // ---------- To-Do List ----------
+    let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+    const taskList = document.getElementById("taskList");
+    function renderTasks() {
+      taskList.innerHTML = "";
+      tasks.forEach((task, i) => {
+        taskList.innerHTML += `<li><span>${task}</span><button onclick="deleteTask(${i})">❌</button></li>`;
+      });
+      localStorage.setItem("tasks", JSON.stringify(tasks));
+    }
+    function addTask() {
+      let task = document.getElementById("taskInput").value;
+      if (!task) return alert("Enter task!");
+      tasks.push(task);
+      document.getElementById("taskInput").value = "";
+      renderTasks();
+    }
+    function deleteTask(i) { tasks.splice(i,1); renderTasks(); }
+    renderTasks();
+
+    // ---------- Pomodoro Timer ----------
+    let timer, timeLeft = 25*60;
+    function updateTimer() {
+      let m = Math.floor(timeLeft/60), s = timeLeft%60;
+      document.getElementById("timer").innerText = `${m.toString().padStart(2,"0")}:${s.toString().padStart(2,"0")}`;
+    }
+    function startTimer() {
+      clearInterval(timer);
+      timer = setInterval(()=>{ 
+        if(timeLeft>0){ timeLeft--; updateTimer(); }
+        else { clearInterval(timer); alert("Time’s up!"); }
+      },1000);
+    }
+    function resetTimer() { clearInterval(timer); timeLeft=25*60; updateTimer(); }
+    updateTimer();
+
+    // ---------- Notes ----------
+    let notes = JSON.parse(localStorage.getItem("notes")) || [];
+    const notesList = document.getElementById("notesList");
+    function renderNotes() {
+      notesList.innerHTML = "";
+      notes.forEach((note,i)=>{
+        notesList.innerHTML += `<div class="note"><p>${note}</p><button onclick="deleteNote(${i})">❌</button></div>`;
+      });
+      localStorage.setItem("notes", JSON.stringify(notes));
+    }
+    function saveNote() {
+      let note=document.getElementById("noteInput").value;
+      if(!note) return alert("Write note!");
+      notes.push(note);
+      document.getElementById("noteInput").value="";
+      renderNotes();
+    }
+    function deleteNote(i){ notes.splice(i,1); renderNotes(); }
+    renderNotes();
+
+    // ---------- Expense Tracker ----------
+    let expenses = JSON.parse(localStorage.getItem("expenses")) || [];
+    function renderExpenses() {
+      let total=0, list=document.getElementById("expenseList");
+      list.innerHTML="";
+      expenses.forEach((ex,i)=>{
+        total+=ex.amount;
+        list.innerHTML += `<div class="expense">${ex.name} - ₹${ex.amount} (${ex.category}) <button onclick="deleteExpense(${i})">❌</button></div>`;
+      });
+      document.getElementById("expenseTotal").innerText="Total: ₹"+total;
+      localStorage.setItem("expenses", JSON.stringify(expenses));
+    }
+    function addExpense() {
+      let name=document.getElementById("expenseName").value;
+      let amt=parseInt(document.getElementById("expenseAmount").value);
+      let cat=document.getElementById("expenseCategory").value;
+      if(!name || !amt) return alert("Enter details!");
+      expenses.push({name, amount:amt, category:cat});
+      document.getElementById("expenseName").value="";
+      document.getElementById("expenseAmount").value="";
+      renderExpenses();
+    }
+    function deleteExpense(i){ expenses.splice(i,1); renderExpenses(); }
+    renderExpenses();
+
+    // ---------- Mood Tracker ----------
+    let moods = JSON.parse(localStorage.getItem("moods")) || [];
+    function renderMoods() {
+      let list=document.getElementById("moodList");
+      list.innerHTML="";
+      moods.forEach(m=> list.innerHTML += `<div class="mood-log">${m.date} - ${m.mood}</div>`);
+      localStorage.setItem("moods", JSON.stringify(moods));
+    }
+    function logMood(){
+      let mood=document.getElementById("moodInput").value;
+      let date=new Date().toLocaleDateString();
+      moods.push({date,mood});
+      renderMoods();
+    }
+    renderMoods();
+
+    // ---------- Daily Quote ----------
+    const quotes = [
+      "Push yourself, because no one else will do it for you.",
+      "Success is not final, failure is not fatal.",
+      "Dream it. Wish it. Do it.",
+      "Great things never come from comfort zones."
+    ];
+    document.getElementById("quote").innerText = quotes[Math.floor(Math.random()*quotes.length)];
+  </script>
+</body>
+</html>

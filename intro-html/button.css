@@ -1,0 +1,46 @@
+   .subscribe-button{
+        background-color: rgb(205, 5, 5);
+        color: aliceblue;
+        border: none;
+        height: 36px;
+        width:105px;
+        border-radius:2px;
+        cursor:pointer;
+        margin-right: 8px;
+    }
+    .subscribe-button:hover{
+        background-color: green;
+        /* opacity:0.8; */
+        transition: 1s;
+        /* opacity is do the invisiblity is based on 0 to 1 on 0 it it totally invisible  */
+    }
+    /* pseudo class => :hover */
+    .subscribe-button:active{
+        /* background-color: blue; */
+        opacity:0.6;
+    }
+    .join-button{
+        background-color: white;
+        color: rgb(84, 84, 242);
+        border-color:rgb(84, 84, 242);
+        border-width: 0.5px;
+        width: 60px;
+        height: 36px;
+         border-radius:2px;
+         margin-right: 8px;
+    }
+    .tweet-button{
+        background-color: rgba(4, 166, 230, 0.88);
+         border-radius:20px;
+         color: white;
+         border: none;
+          width: 60px;
+        height: 30px;
+        font-weight: bold;
+        box-shadow:10px 10px 10px blue ;
+
+    }
+
+    /* here in style the button(.subscribe-button) is CSS selector=which elemt we are targeting
+     background-color = CSS property
+     red = css Value*/

@@ -1,0 +1,66 @@
+.header{
+    height:55px;
+    display: flex;
+    flex-direction:row;
+}
+.left-section{
+    display: flex;
+    align-items: center;
+    color: black;
+   
+    margin-left:10px;
+   max-width:300px;
+}
+.handburger-menu{
+    
+    height:20px;
+    margin-left:4px;
+    margin-right:34px;
+}
+.youtube-logo{
+    
+    height:20px;
+}
+.middle-section {
+  
+  
+    flex: 1;
+    margin-left: 75px;
+    margin-right: 35px;
+    max-width: 500px;
+    display:flex;
+    align-items:center;
+}
+.search-bar{
+    flex:1;
+    height: 34px;
+    padding-left:10px;
+    font-size:16px;
+    border-width:1px ;
+    border-style: solid;
+    border-color: gray;
+    border-radius: 2px;
+    box-shadow:inset 1px 2px 3px rgba(0,0,0,0,15)
+
+}
+.search-bar::placeholder{
+    font-family: Roboto,Arial;
+    font-size: 16px;
+}
+
+.search-icon{
+    height:40px;
+    width: 60px;
+   
+}
+.voice-icon{
+    height:40px;
+    width: 40px;
+   
+}
+.right-section{
+    color: black;
+     background-color: grey;
+     width:200px;
+}
+ 

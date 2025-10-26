@@ -1,0 +1,431 @@
+/* ************************ GLOBAL & CORE FUNCTIONALITY ********************** */
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+body {
+    margin: 0;
+    padding: 0;
+    background-color: black;
+    font-family: sans-serif;
+}
+/* Fixes the extra space at the top caused by the fixed navbar */
+.divi.top-spacer {
+    padding-top: 90px;
+}
+body > * {
+    position: relative;
+    z-index: 1;
+}
+#tsparticles {
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    top: 0;
+    left: 0;
+    z-index: -1;
+}
+
+/* ************************ NAVBAR STYLING ********************** */
+.navbar {
+    display: flex;
+    align-items: center;
+    height: 70px;
+    background-color: black;
+    color: white;
+    justify-content: space-between;
+    padding: 0 20px;
+    position: fixed;
+    width: 100%;
+    top: 0;
+    z-index: 10;
+    border-bottom: 1px solid rgba(255, 69, 0, 0.5);
+}
+.navbar ul {
+    display: flex;
+    margin-left: 0;
+}
+.navbar li {
+    padding-right: 70px;
+    font-size: larger;
+    list-style: none;
+}
+.navbar ul li a {
+    text-decoration: none;
+    color: white;
+    display: block;
+    transition: color 0.3s ease;
+}
+.name {
+    color: orangered;
+    margin-left: 30px;
+}
+h2 {
+    display: inline-block;
+}
+
+/* Active Link (ScrollSpy) Styling */
+.items a.active {
+    color: orangered !important;
+    border-bottom: 2px solid orangered;
+    padding-bottom: 5px;
+    font-weight: bold;
+}
+/* Hover styles */
+.items:hover a {
+    text-decoration: none;
+    color: orangered;
+    font-weight: bold;
+    font-size: 20px;
+}
+.items:hover {
+    color: inherit;
+    font-size: inherit;
+}
+/* ************************ END NAVBAR STYLING ********************** */
+
+
+/* ************************ HERO SECTION STYLING ********************** */
+.image {
+    display: block;
+    width: 400px;
+    height: auto;
+    margin-left: 20px;
+    margin-top: 60px;
+    border-radius: 200px;
+    box-shadow: 10px 10px 15px 1px rgba(255, 255, 255, 0.1);
+}
+.image:hover {
+    width: 450px;
+    height: auto;
+    border-radius: 250px;
+    box-shadow: 10px 10px 15px 1px rgba(255, 255, 255, 0.1);
+}
+.text1 {
+    color: white;
+}
+.text2 {
+    color: white;
+    margin: 0;
+}
+.divi {
+    display: flex;
+    justify-content: center;
+    align-items: center; /* Set to center for better vertical alignment */
+    padding: 50px 0;
+    z-index: 5;
+}
+.div1 {
+    width: 500px;
+}
+.div2 h1.text2 {
+    font-size: 3em;
+}
+.div2 {
+    max-width: 700px;
+    margin-left: 40px;
+    margin-top: 40px;
+    text-align: left;
+    /* ✅ KEY FIX: Establishes context for absolute positioning */
+    position: relative; 
+}
+.div2 p.text2 {
+    font-size: 1.1em;
+    line-height: 1.2;
+}
+.stron {
+    color: orangered
+}
+
+/* Typing Animation Styles */
+@keyframes blink-caret {
+    from, to { border-color: transparent }
+    50% { border-color: orangered; }
+}
+.typing-text {
+    border-right: 0.15em solid orangered;
+    color: orangered;
+    white-space: nowrap;
+    overflow: hidden;
+    margin-left: 20px;
+    animation: blink-caret 0.75s step-end infinite;
+    min-width: 1ch;
+    display: inline-block;
+}
+.hero-text {
+    display: inline-block;
+    margin-top: 1px;
+    color: white;
+}
+.text2 {
+    font-size: 2em;
+    margin: 0;
+    display: flex;
+    align-items: baseline;
+}
+.text3 {
+    color: white;
+    font-size: large;
+}
+
+/* 🚀 SOCIAL LINKS STYLING (The successful fix for your icons) */
+.social-links {
+    display: flex;
+    gap: 15px;
+    /* ✅ KEY FIX: Forces icons to a fixed position relative to .div2 */
+    position: absolute; 
+    bottom: -60px; /* Adjust this value if needed */
+    left: 0;
+}
+
+.social-links a {
+    display: inline-block;
+    text-decoration: none;
+}
+
+.social-links a i {
+    font-size: 30px;
+    color: #ffffff; /* White color for visibility */
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+/* Hover effect */
+.social-links a:hover i {
+    color: orangered; /* Accent color on hover */
+    transform: scale(1.1);
+}
+/* ************************ END HERO SECTION STYLING ********************** */
+
+
+/* ************************ SERVICES STYLING ********************** */
+.heading {
+    text-align: center;
+    color: orangered;
+    margin-top: 40px;
+    font-size: 2.5em;
+}
+.block {
+    display: flex;
+    justify-content: center;
+    gap: 30px;
+    padding: 20px;
+    margin-top: 50px;
+}
+.block1, .block2, .block3 {
+    height: 300px;
+    width: 350px;
+    background-color: #1a1a1a;
+    color: white;
+    padding: 30px;
+    border-radius: 8px;
+    text-align: center;
+    transition: all 0.3s ease;
+}
+.block1:hover, .block2:hover, .block3:hover {
+    height: 320px;
+    width: 360px;
+    box-shadow: 0 0 15px 1px orangered;
+    transform: translateY(-5px);
+}
+.block1 i, .block2 i, .block3 i {
+    font-size: 3em;
+    color: orangered;
+    margin-bottom: 15px;
+    display: block;
+}
+.block1 h3, .block2 h3, .block3 h3 {
+    color: orangered;
+    font-size: 1.5em;
+    margin-top: 0;
+}
+/* ************************ END SERVICES STYLING ********************** */
+
+
+/* ************************ TECHNICAL SKILLS STYLING (FIXED) ********************** */
+.technical {
+    margin-top: 100px;
+    text-align: center;
+}
+.tech_heading {
+    display: flex;
+    justify-content: center;
+    color: orangered;
+    font-size: 2.5em;
+}
+
+/* CORRECTED STYLES FOR BUTTONS */
+.btn {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: 100%;
+    margin-bottom: 100px;
+}
+.phase1, .phase2 {
+    display: flex;
+    justify-content: center;
+    margin: 5px 0;
+}
+.btns {
+    width: 170px;
+    height: 50px;
+    border-radius: 70px;
+    background-color: orangered;
+    color: white;
+    font-weight: 400;
+    font-size: large;
+    margin: 5px;
+    border: none;
+    cursor: pointer;
+}
+.btns:hover {
+    width: 175px;
+    height: 52px;
+    background-color: rgb(208, 95, 54);
+}
+/* ************************ END TECHNICAL SKILLS STYLING ********************** */
+
+
+/* ************************ PROJECTS STYLING ********************** */
+.h {
+    display: flex;
+    justify-content: center;
+    color: orangered;
+    font-size: 2.5em;
+}
+.blocks {
+    display: flex;
+    justify-content: center;
+    margin-top: 100px;
+    margin-bottom: 200px;
+    gap: 40px;
+}
+.d-1, .d-2, .d-3 {
+    width: 350px;
+    height: 400px;
+    background-color: rgba(128, 128, 128, 0.337);
+    color: white;
+    transition: all 0.3s ease;
+    padding: 15px;
+    box-sizing: border-box;
+}
+.d-1:hover, .d-2:hover, .d-3:hover {
+    width: 370px;
+    height: 410px;
+    box-shadow: 0 0 15px 1px orangered;
+}
+.hp {
+    display: flex;
+    justify-content: center;
+    color: black;
+    font-size: 2.5em;
+    margin-top: 0;
+}
+.dd-1, .dd-2 {
+    width: 100%;
+    height: 150px;
+    background-color: white;
+    margin-top: 0;
+}
+.d-2 {
+    color: white;
+}
+.d-1 p, .d-2 p, .d-3 p {
+    padding: 2px;
+}
+.view-btn, .view-btn2, .view-btn3 {
+    width: 300px;
+    height: 50px;
+    border-radius: 100px;
+    margin-top: 34px;
+    margin-left: 20px;
+    background-color: orangered;
+    font-size: large;
+    color: white;
+    border: none;
+    cursor: pointer;
+}
+.view-btn2 {
+    margin-top: 15px;
+}
+.view-btn3 {
+    margin-top: 176px;
+}
+.view-btn:hover, .view-btn2:hover, .view-btn3:hover {
+    background-color: rgb(231, 85, 32);
+}
+/* ************************ END PROJECTS STYLING ********************** */
+
+
+/* ************************ CONTACT STYLING ********************** */
+.contact-section {
+    padding-top: 50px;
+    padding-bottom: 50px;
+    text-align: center;
+}
+.contact-heading {
+    display: flex;
+    justify-content: center;
+    color: orangered;
+    font-size: 2.5em;
+    margin-bottom: 5px;
+}
+.contact-para {
+    color: white;
+    margin-bottom: 40px;
+    font-size: 1.1em;
+    margin-left: 10px;
+}
+.form-card {
+    background-color: #242424;
+    padding: 40px;
+    border-radius: 10px;
+    max-width: 600px;
+    margin: 0 auto;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+}
+.form-group {
+    margin-bottom: 20px;
+    text-align: left;
+}
+.form-group label {
+    display: block;
+    color: #ccc;
+    margin-bottom: 8px;
+    font-size: 0.9em;
+}
+.form-card input[type="text"],
+.form-card input[type="email"],
+.form-card textarea {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #444;
+    border-radius: 5px;
+    background-color: #1a1a1a;
+    color: white;
+    font-size: 1em;
+    box-sizing: border-box;
+}
+.form-card input:focus,
+.form-card textarea:focus {
+    outline: none;
+    border-color: orangered;
+}
+.submit-button {
+    width: 100%;
+    padding: 15px;
+    background-color: #ff4500;
+    color: white;
+    border: none;
+    border-radius: 5px;
+    font-size: 1.1em;
+    font-weight: bold;
+    cursor: pointer;
+    text-transform: uppercase;
+    transition: background-color 0.3s ease;
+    margin-top: 10px;
+}
+.submit-button:hover {
+    background-color: #e63900;
+}
+/* ************************ END CONTACT STYLING ********************** */

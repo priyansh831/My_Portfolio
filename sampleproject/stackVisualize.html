@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Stack Visualizer</title>
+  <style>
+    body {
+      font-family: "Segoe UI", sans-serif;
+      background: linear-gradient(135deg, #667eea, #764ba2);
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      color: #fff;
+    }
+
+    .container {
+      background: #fff;
+      color: #333;
+      border-radius: 15px;
+      padding: 25px;
+      width: 400px;
+      box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+      text-align: center;
+    }
+
+    h1 { margin-bottom: 15px; }
+
+    #stack {
+      display: flex;
+      flex-direction: column-reverse;
+      align-items: center;
+      margin: 15px auto;
+      width: 100%;
+      min-height: 250px;
+      border: 2px dashed #764ba2;
+      padding: 10px;
+      border-radius: 10px;
+      background: #f9f9f9;
+    }
+
+    .element {
+      width: 80%;
+      padding: 12px;
+      margin: 6px 0;
+      background: linear-gradient(135deg, #43cea2, #185a9d);
+      color: white;
+      font-weight: bold;
+      border-radius: 8px;
+      box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+      animation: fadeIn 0.3s ease-in;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(-10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    input {
+      padding: 10px;
+      width: 70%;
+      border-radius: 8px;
+      border: 2px solid #764ba2;
+      outline: none;
+      margin-bottom: 10px;
+    }
+
+    button {
+      margin: 5px;
+      padding: 10px 15px;
+      font-size: 14px;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      background: #764ba2;
+      color: white;
+      font-weight: bold;
+      transition: all 0.3s ease;
+    }
+
+    button:hover {
+      background: #43cea2;
+      transform: translateY(-2px);
+      box-shadow: 0 5px 12px rgba(0,0,0,0.2);
+    }
+
+    #output {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #333;
+    }
+
+    #history {
+      text-align: left;
+      margin-top: 15px;
+      background: #f4f4f4;
+      border-radius: 8px;
+      padding: 10px;
+      height: 120px;
+      overflow-y: auto;
+      font-size: 14px;
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <h1>Stack Visualizer</h1>
+    <input type="text" id="inputValue" placeholder="Enter value">
+    <br>
+    <button onclick="pushElement()">Push</button>
+    <button onclick="popElement()">Pop</button>
+    <button onclick="peekElement()">Peek</button>
+    <button onclick="clearStack()">Clear</button>
+    <button onclick="getSize()">Size</button>
+    <button onclick="isEmpty()">Is Empty?</button>
+    <button onclick="searchElement()">Search</button>
+    
+    <div id="stack"></div>
+    <p id="output"></p>
+
+    <h3>History</h3>
+    <div id="history"></div>
+  </div>
+
+  <script>
+    let stack = [];
+
+    function renderStack(highlight = "") {
+      const stackDiv = document.getElementById("stack");
+      stackDiv.innerHTML = "";
+      stack.forEach(item => {
+        let div = document.createElement("div");
+        div.className = "element";
+        div.innerText = item;
+        if (item === highlight) {
+          div.style.background = "orange";
+        }
+        stackDiv.appendChild(div);
+      });
+    }
+
+    function logHistory(action) {
+      let history = document.getElementById("history");
+      let p = document.createElement("p");
+      p.innerText = action;
+      history.appendChild(p);
+      history.scrollTop = history.scrollHeight;
+    }
+
+    function pushElement() {
+      let value = document.getElementById("inputValue").value;
+      if (value === "") { alert("Enter a value!"); return; }
+      stack.push(value);
+      renderStack();
+      document.getElementById("inputValue").value = "";
+      document.getElementById("output").innerText = "Pushed: " + value;
+      logHistory("Pushed " + value);
+    }
+
+    function popElement() {
+      if (stack.length === 0) {
+        document.getElementById("output").innerText = "Stack is empty!";
+        logHistory("Tried to Pop (empty stack)");
+        return;
+      }
+      let removed = stack.pop();
+      renderStack();
+      document.getElementById("output").innerText = "Popped: " + removed;
+      logHistory("Popped " + removed);
+    }
+
+    function peekElement() {
+      if (stack.length === 0) {
+        document.getElementById("output").innerText = "Stack is empty!";
+        logHistory("Peeked but stack empty");
+        return;
+      }
+      let top = stack[stack.length - 1];
+      document.getElementById("output").innerText = "Top element: " + top;
+      logHistory("Peeked -> " + top);
+    }
+
+    function clearStack() {
+      stack = [];
+      renderStack();
+      document.getElementById("output").innerText = "Stack cleared!";
+      logHistory("Cleared stack");
+    }
+
+    function getSize() {
+      document.getElementById("output").innerText = "Stack size: " + stack.length;
+      logHistory("Checked size -> " + stack.length);
+    }
+
+    function isEmpty() {
+      let msg = stack.length === 0 ? "Yes, stack is empty" : "No, stack has elements";
+      document.getElementById("output").innerText = msg;
+      logHistory("Is Empty? -> " + msg);
+    }
+
+    function searchElement() {
+      let value = document.getElementById("inputValue").value;
+      if (value === "") { alert("Enter value to search!"); return; }
+      if (stack.includes(value)) {
+        renderStack(value);
+        document.getElementById("output").innerText = value + " found in stack!";
+        logHistory("Searched -> " + value + " (Found)");
+      } else {
+        renderStack();
+        document.getElementById("output").innerText = value + " not found!";
+        logHistory("Searched -> " + value + " (Not Found)");
+      }
+    }
+  </script>
+</body>
+</html>

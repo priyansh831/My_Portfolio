@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSS BOX MODEL</title>
+        <style>
+    .subscribe-button{
+        background-color: rgb(205, 5, 5);
+        color: aliceblue;
+        border: none;
+        /* height: 36px;
+        width:62px; */
+        /* this is the not the right WAY */
+        padding-left:20px;
+        padding-top:20px;
+        padding-right:20px;
+         padding-bottom:20px;
+        border-radius:2px;
+        cursor:pointer;
+        margin-right: 8px;
+        margin-left:8px;
+        vertical-align: top;
+        /* margin-right: 8px;// space to the right of the button */
+    }
+    .subscribe-button:hover{
+        background-color: green;
+        /* opacity:0.8; */
+        transition: 1s;
+        /* opacity is do the invisiblity is based on 0 to 1 on 0 it it totally invisible  */
+    }
+    /* pseudo class => :hover */
+    .subscribe-button:active{
+        /* background-color: blue; */
+        opacity:0.6;
+    }
+    </style>
+</head>
+<body>
+    <button class="subscribe-button">
+    SUBSCRIBE MY CHANNEL
+</button>
+</body>
+</html>
